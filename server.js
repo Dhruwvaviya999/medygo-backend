@@ -20,6 +20,11 @@ connectCloudinary();
 app.use(express.json());
 app.use(cors());
 
+// Health Check Route
+app.get("/health", (req, res) => {
+  res.send("OK");
+})
+
 // api endpoints
 app.use('/api/admin', adminRouter);
 app.use('/api/doctor', doctorRouter);
